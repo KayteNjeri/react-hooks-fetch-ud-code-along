@@ -1,4 +1,24 @@
 function Item({ item }) {
+  function handleAddToCartClick() {
+    fetch(`http://localhost:4000/items${item.id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      isInCart: !item.isInCart,
+    }),
+  })
+    .then(r => {
+      if (r.ok) {
+        return r.json()
+      } else {
+        console.log("failed to update item")
+      }
+    })
+    .then(updatedItem => onUpdateItem(updatedItem))
+    .catch(error => console.log(error))
+}
   return (
     <li className={item.isInCart ? "in-cart" : ""}>
       <span>{item.name}</span>
